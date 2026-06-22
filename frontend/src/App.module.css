@@ -1,0 +1,96 @@
+.appRoot {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  flex: 1;
+  height: calc(100vh - 73px);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.canvasHeader {
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.algoTitle {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.algoTitle span { color: var(--accent); }
+
+.statusPill {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  transition: all 0.3s;
+}
+
+.statusPill.running { border-color: var(--accent3); color: var(--accent3); box-shadow: 0 0 12px rgba(67,233,123,0.2); }
+.statusPill.paused  { border-color: var(--accent4); color: var(--accent4); }
+.statusPill.done    { border-color: var(--accent);  color: var(--accent); }
+
+.canvasWrap {
+  flex: 1;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stepInfo {
+  padding: 14px 28px;
+  border-top: 1px solid var(--border);
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(17, 17, 24, 0.5);
+}
+
+.stepLabel {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.stepText { font-size: 0.8rem; color: var(--text); }
+
+.stepCount {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    height: auto;
+  }
+}

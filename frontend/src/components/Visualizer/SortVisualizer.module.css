@@ -1,0 +1,24 @@
+.sortCanvas {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  width: 100%;
+  padding-bottom: 20px;
+}
+
+/* Bar states are injected via className by the playback hook */
+:global(.bar) {
+  flex: 1;
+  max-width: 32px;
+  border-radius: 4px 4px 0 0;
+  background: var(--bar-default);
+  transition: height 0.05s ease;
+  position: relative;
+  min-width: 6px;
+}
+:global(.bar.comparing) { background: var(--bar-compare); box-shadow: 0 0 8px rgba(247,151,30,0.5); }
+:global(.bar.swapping)  { background: var(--bar-swap);    box-shadow: 0 0 8px rgba(255,101,132,0.6); }
+:global(.bar.sorted)    { background: var(--bar-sorted);  box-shadow: 0 0 6px rgba(67,233,123,0.3); }
+:global(.bar.pivot)     { background: #b44fff;             box-shadow: 0 0 8px rgba(180,79,255,0.5); }
