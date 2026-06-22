@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
+const path = require('path');
 const connectDB = require('../config/db');
 const sessionRoutes = require('./routes/sessionRoutes');
 const algorithmRoutes = require('./routes/algorithmRoutes');
@@ -9,7 +10,6 @@ const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 dotenv.config();
 connectDB();
 
-const path = require('path');
 const app = express();
 
 app.use(cors());
@@ -37,4 +37,4 @@ if (process.env.NODE_ENV === 'production') {
   app.get('*', (req, res) => {
     res.sendFile(path.resolve(__dirname, '../../frontend', 'build', 'index.html'));
   });
-}  
+}
